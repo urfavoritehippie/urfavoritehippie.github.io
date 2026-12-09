@@ -118,6 +118,8 @@ button,input,textarea{font:inherit}
 .agrid img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .25s}
 .agrid a:hover img,.agrid a:focus-visible img{filter:none}
 @media (hover:none){.agrid a:active img{filter:none}}
+.gbnote{margin:0 0 12px}
+.gb{display:block;width:100%;height:min(720px,80vh);border:1px solid var(--ink);background:#fff}
 .askbox p{margin:0 0 8px}
 .askbox textarea{width:100%;max-width:420px;min-height:110px;font-size:16px;padding:4px;border:1px solid #767676;border-radius:2px;display:block}
 .askbox .act{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
@@ -137,17 +139,9 @@ button,input,textarea{font:inherit}
     </section>
 
     <section id="ask" hidden aria-label="ask">
-      <h2>ask</h2>
-      <form class="askbox" id="askf">
-        <p><label for="q">anonymous asked:</label></p>
-        <textarea id="q"></textarea>
-        <div class="act">
-          <button type="submit">copy</button>
-          <a href="https://www.instagram.com/direct/new/">send via instagram dm</a>
-          <span id="msg" class="note" aria-live="polite"></span>
-        </div>
-        <p class="note" style="margin-top:12px">this page can't receive messages — copy your question and send it to me on instagram dm.</p>
-      </form>
+      <h2>guestbook</h2>
+      <p class="gbnote">leave a note ⋆˚࿔</p>
+      <iframe class="gb" title="guestbook" src="https://guestbooks.meadow.cafe/guestbook/6819" loading="lazy"></iframe>
     </section>
   </main>
 
@@ -344,16 +338,6 @@ document.addEventListener("click",e=>{
 document.getElementById("home-link").addEventListener("click",e=>{e.preventDefault();document.getElementById("sq").value="";search("")});
 document.getElementById("sf").addEventListener("submit",e=>{e.preventDefault();search(document.getElementById("sq").value)});
 
-/* ask: keep a draft, copy on submit */
-const q=document.getElementById("q"),msg=document.getElementById("msg");
-try{q.value=localStorage.getItem("ask-draft")||""}catch(e){}
-q.addEventListener("input",()=>{try{localStorage.setItem("ask-draft",q.value)}catch(e){}});
-document.getElementById("askf").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!q.value.trim()){msg.textContent="write something first.";return}
-  try{await navigator.clipboard.writeText(q.value);msg.textContent="copied >.< now paste it in my dm"}
-  catch(err){q.select();msg.textContent="couldn't copy — please copy the selected text."}
-});
 
 renderPosts();renderWorks();renderList();renderArchive();show();
 {let v="grid";try{v=localStorage.getItem("pf-view")||"grid"}catch(e){}setView(v==="list"?"list":"grid");}
