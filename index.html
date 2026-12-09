@@ -176,7 +176,7 @@ const WORKS=[
   {d:"251208",ig:"p/DR9gSJQkspj",im:["p11_1","p11_2","p11_3","p11_4"],t:"2025 magazine stuff"}
 ];
 const PER=6;
-const src=n=>String(n)[0]==="p"?"pf/"+String(n).slice(1)+".jpg":"img/"+String(n).padStart(2,"0")+".jpg";
+const src=n=>String(n)[0]==="p"?String(n).slice(1)+".jpg":String(n).padStart(2,"0")+".jpg";
 let ppage=0,PFLAT=WORKS.flatMap(p=>p.im.map(n=>({n:String(n),d:p.d})));
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let page=0,query="",list=POSTS;
