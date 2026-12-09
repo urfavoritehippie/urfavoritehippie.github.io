@@ -110,7 +110,6 @@ button,input,textarea{font:inherit}
 .plist .th{display:none}
 .plist .c{font-size:14px}
 .peek{position:fixed;width:260px;aspect-ratio:1;object-fit:cover;pointer-events:none;z-index:50;display:none;box-shadow:0 2px 14px rgba(0,0,0,.25)}
-@media (hover:none){.plist button{grid-template-columns:56px 4.2em minmax(0,1fr)}.plist .th{display:block;width:56px;height:56px;object-fit:cover}.plist .c{display:none}}
 #archive h2,#xoxo h2{font-size:18px;font-weight:700;margin:0 0 16px}
 .mon{margin:24px 0 6px}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
@@ -291,7 +290,9 @@ function renderList(){
 /* hover preview that follows the cursor in list view */
 const peek=document.createElement("img");peek.className="peek";peek.alt="";document.body.appendChild(peek);
 const plist=document.getElementById("plist");
+const noHover=matchMedia("(hover:none)");
 plist.addEventListener("mousemove",e=>{
+  if(noHover.matches){peek.style.display="none";return}
   const b=e.target.closest("[data-cover]");
   if(!b){peek.style.display="none";return}
   if(peek.dataset.s!==b.dataset.cover){peek.src=b.dataset.cover;peek.dataset.s=b.dataset.cover}
