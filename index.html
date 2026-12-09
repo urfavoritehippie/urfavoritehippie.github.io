@@ -90,7 +90,8 @@ button,input,textarea{font:inherit}
 .bgm a:hover,.bgm a:focus-visible{color:var(--hov)}
 @media (hover:none){.bgm .arr{display:none}}
 .scw{position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0}
-.scw.show{position:static;display:block;flex:1 1 0;max-width:300px;min-width:120px;height:20px;opacity:1}
+.scw.show{position:static;display:block;flex:1 1 0;max-width:300px;min-width:120px;height:20px;opacity:1;transition:max-width .45s ease,min-width .45s ease,opacity .35s ease,transform .45s ease,margin .45s ease}
+.scw.show.out{max-width:0;min-width:0;opacity:0;transform:translateX(24px);margin-right:-14px}
 </style>
   <main>
     <section id="home" aria-label="posts">
@@ -411,6 +412,10 @@ renderPosts();renderWorks();renderList();renderArchive();show();
 {
 const b=document.getElementById("bgm"),fr=document.getElementById("scw");
 let w=null,playing=false,ready=false,wait=null;
+/* the player slides in from the right on play and slides back out to the right on pause */
+let outT=null;
+const showP=()=>{clearTimeout(outT);if(fr.classList.contains("show")&&!fr.classList.contains("out"))return;fr.classList.add("show","out");void fr.offsetWidth;fr.classList.remove("out")};
+const hideP=()=>{if(!fr.classList.contains("show"))return;fr.classList.add("out");clearTimeout(outT);outT=setTimeout(()=>{if(fr.classList.contains("out"))fr.classList.remove("show","out")},480)};
 const upd=()=>{b.textContent=playing?"♪ pause":"♪ play";b.setAttribute("aria-pressed",playing)};
 const setup=()=>{
   if(w)return true;
@@ -418,7 +423,7 @@ const setup=()=>{
   w=SC.Widget(fr);
   w.bind(SC.Widget.Events.READY,()=>{ready=true});
   w.bind(SC.Widget.Events.PLAY,()=>{playing=true;clearTimeout(wait);upd()});
-  w.bind(SC.Widget.Events.PAUSE,()=>{playing=false;upd()});
+  w.bind(SC.Widget.Events.PAUSE,()=>{playing=false;upd();hideP()});
   w.bind(SC.Widget.Events.FINISH,()=>{w.seekTo(0);w.play()});
   return true;
 };
@@ -426,10 +431,10 @@ try{setup()}catch(e){}
 b.addEventListener("click",()=>{
   try{
     if(!setup()){b.textContent="♪ unavailable";return}
-    fr.classList.add("show");
     if(playing){w.pause();return}
+    showP();
     w.play();
-  }catch(e){fr.classList.add("show")}
+  }catch(e){showP()}
 });
 }
 </script>
