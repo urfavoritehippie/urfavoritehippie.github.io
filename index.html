@@ -58,7 +58,7 @@ button,input,textarea{font:inherit}
     <div class="bgm">
       <button id="bgm" type="button" aria-pressed="false">♪ play</button>
       <iframe id="scw" class="scw" title="background music player" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/167x/o62724&amp;auto_play=false&amp;visual=false&amp;show_comments=false&amp;show_user=false&amp;show_artwork=false&amp;color=%230A05CC"></iframe>
-      <a href="https://soundcloud.com/167x/o62724">soundcloud ↗</a>
+      <a href="https://soundcloud.com/167x/o62724">soundcloud<span class="arr"> ↗︎</span></a>
     </div>
     <div class="mq" aria-hidden="true"><span>☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── ☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── ☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── ☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── ☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── ☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── ☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── ☮︎⋆ 𖤓 ⋆˚࿔⋆˚꩜｡𖡼 ── ⋆⋅𖤓⋅⋆ ── 𖤣𖥧𖡼𓋼𖤣𖥧𓋼𓍊 ── ⋆⋅𖤓⋅⋆ ── ☮︎‧ ⋆☀︎. ૐ⋆˚࿔๛ ── ⋆⋅𖤓⋅⋆ ── </span></div>
   </header>
@@ -88,6 +88,7 @@ button,input,textarea{font:inherit}
 .bgm button[aria-pressed=true]{color:var(--hov)}
 .bgm a,.bgm a:visited{color:var(--bg)}
 .bgm a:hover,.bgm a:focus-visible{color:var(--hov)}
+@media (hover:none){.bgm .arr{display:none}}
 .scw{position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0}
 .scw.show{position:static;display:block;flex:1 1 0;max-width:300px;min-width:120px;height:20px;opacity:1}
 </style>
