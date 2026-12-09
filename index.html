@@ -119,7 +119,25 @@ button,input,textarea{font:inherit}
 .agrid a:hover img,.agrid a:focus-visible img{filter:none}
 @media (hover:none){.agrid a:active img{filter:none}}
 .gbnote{margin:0 0 12px}
-.gb{display:block;width:100%;height:min(720px,80vh);border:1px solid var(--ink);background:#fff}
+.gbx .guestbooks___input-container{margin:0 0 10px}
+.gbx label{display:block;font-size:14px;margin:0 0 3px}
+.gbx input,.gbx textarea{width:100%;max-width:420px;font-size:16px;padding:3px 5px;border:1px solid #767676;border-radius:2px;background:#fff;color:#000;font-family:inherit}
+.gbx textarea{min-height:110px;resize:vertical;display:block}
+.gbx input:focus,.gbx textarea:focus{outline:1px solid var(--hov);border-color:var(--hov)}
+.gbx button{height:28px;font-size:13px;padding:0 10px;border:1px solid #767676;border-radius:3px;background:#efefef;color:#000;cursor:pointer;font-family:inherit}
+.gbx button:hover{background:#e5e5e5}
+#guestbooks___error-message,#guestbooks___success-message,#guestbooks___pow-status{margin-top:8px;font-size:14px}
+#guestbooks___error-message{color:var(--hov)}
+#guestbooks___guestbook-made-with{margin:10px 0 0;font-size:13px}
+#guestbooks___guestbook-messages-header{font-size:16px;font-weight:700;margin:40px 0 8px;padding-top:14px;border-top:1px solid currentColor}
+.guestbook-message{padding:10px 0;border-bottom:1px solid currentColor}
+.guestbook-message p{margin:0}
+.guestbook-message small{font-size:13px;margin-left:8px}
+.guestbook-message blockquote{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.guestbook-message-reply{margin-left:1.6em;border-bottom-style:dashed}
+#guestbooks___load-more{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;margin:14px 0}
+#guestbooks___load-more:hover{color:var(--hov)}
+#guestbooks___message-load-status{font-size:14px;margin:10px 0 60px}
 .askbox p{margin:0 0 8px}
 .askbox textarea{width:100%;max-width:420px;min-height:110px;font-size:16px;padding:4px;border:1px solid #767676;border-radius:2px;display:block}
 .askbox .act{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
@@ -141,7 +159,30 @@ button,input,textarea{font:inherit}
     <section id="ask" hidden aria-label="ask">
       <h2>guestbook</h2>
       <p class="gbnote">leave a note ⋆˚࿔</p>
-      <iframe class="gb" title="guestbook" src="https://guestbooks.meadow.cafe/guestbook/6819" loading="lazy"></iframe>
+      <div id="guestbooks___guestbook-form-container" class="gbx">
+        <form id="guestbooks___guestbook-form" action="https://guestbooks.meadow.cafe/guestbook/6819/submit" method="post">
+          <div class="guestbooks___input-container">
+            <label for="name">name</label>
+            <input type="text" id="name" name="name" placeholder="your name" required>
+          </div>
+          <div class="guestbooks___input-container">
+            <label for="website">website (optional)</label>
+            <input type="url" id="website" name="website" placeholder="https://">
+          </div>
+          <div id="guestbooks___challenge-answer-container"></div>
+          <div class="guestbooks___input-container">
+            <label for="text">message</label>
+            <textarea id="text" name="text" placeholder="leave your message here..." rows="4" required></textarea>
+          </div>
+          <div id="guestbooks___pow-status"></div>
+          <button type="submit">sign guestbook</button>
+          <div id="guestbooks___error-message"></div>
+        </form>
+      </div>
+      <div id="guestbooks___guestbook-made-with"><small>powered by <a href="https://guestbooks.meadow.cafe">guestbooks</a></small></div>
+      <h3 id="guestbooks___guestbook-messages-header">notes</h3>
+      <div id="guestbooks___guestbook-messages-container"></div>
+      <script defer src="https://guestbooks.meadow.cafe/resources/js/embed_script/6819/script.js"></script>
     </section>
   </main>
 
