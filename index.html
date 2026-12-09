@@ -5,19 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>0o5.34</title>
 <meta name="claude:search" content="A personal photo blog built like a raw custom Tumblr theme: a flush-left 600px column on plain white, an underlined sticky title, archive and ask links, a search box and a scrolling unicode marquee. Photo posts stack over each other as you scroll, each stamped with an eight-digit date. Minimal, diary-like personal site.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: raw, unbothered, a theme someone hand-edited at 3am
    IDEA: a custom Tumblr theme — browser-default controls, underlined links, posts that pile up as you scroll
    PICTURE: the photos at full column width, sliding over each other
-   COLOUR and TYPE: white page, pure blue #0A05CC type and links, magenta #FF00FF on hover; Noto Serif Display
+   COLOUR and TYPE: white page, pure blue #0A05CC type and links, magenta #FF00FF on hover; Times New Roman 14px
    LAYOUT: flush-left 600px column, no margins, sticky title, marquee, list of posts, text pager */
 :root{color-scheme:light;--bg:#fff;--ink:#0A05CC;--link:#0A05CC;--hov:#FF00FF}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Noto Serif Display",Georgia,"Times New Roman",serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Times New Roman",Times,serif;overflow-x:clip}
 a,a:visited{color:var(--link)}a:hover{color:var(--hov)}
 button,input,textarea{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -37,7 +34,7 @@ button,input,textarea{font:inherit}
 .srch input{width:150px;height:24px;font-size:16px;padding:0 4px;border:1px solid #767676;border-radius:2px;background:#fff;color:#000}
 .srch button{height:24px;font-size:13px;padding:0 6px;border:1px solid #767676;border-radius:3px;background:#efefef;color:#000;cursor:pointer}
 .srch button:hover{background:#e5e5e5}
-.mq{overflow:hidden;white-space:pre;margin:0 0 20px;font-size:15px}
+.mq{overflow:hidden;white-space:pre;margin:0 0 20px;font-size:14px}
 .mq span{display:inline-block;animation:mq 44s linear infinite}
 .mq:hover span{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -108,7 +105,7 @@ button,input,textarea{font:inherit}
 .work .cv{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#000}
 .work img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .work:hover img,.work:focus-visible img{transform:scale(1.04)}
-.work .n{position:absolute;right:6px;top:4px;color:#fff;font-size:13px;text-shadow:0 0 4px #000}
+.work .n{position:absolute;right:6px;top:4px;color:#fff;font-size:12px;text-shadow:0 0 4px #000}
 .work .wd{display:block;margin-top:6px;font-size:14px}
 .work .wt{display:block;line-height:1.25;font-size:14px}
 .work:hover .wt,.work:hover .wd,.work:focus-visible .wt{color:var(--hov)}
@@ -123,9 +120,9 @@ button,input,textarea{font:inherit}
 .plist li:first-child button{border-top:1px solid currentColor}
 .plist button:hover,.plist button:focus-visible{color:var(--hov)}
 .plist .th{display:none}
-.plist .c{font-size:14px}
+.plist .c{font-size:12px}
 .peek{position:fixed;width:260px;aspect-ratio:1;object-fit:cover;pointer-events:none;z-index:50;display:none;box-shadow:0 2px 14px rgba(0,0,0,.25)}
-#archive h2,#xoxo h2{font-size:18px;font-weight:700;margin:0 0 16px}
+#archive h2,#xoxo h2{font-size:15px;font-weight:700;margin:0 0 16px}
 .mon{margin:24px 0 6px}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 .agrid a{display:block;aspect-ratio:1;overflow:hidden}
@@ -134,24 +131,24 @@ button,input,textarea{font:inherit}
 .agrid a.on img{filter:none}
 .gbnote{margin:0 0 12px}
 .gbx .guestbooks___input-container{margin:0 0 10px}
-.gbx label{display:block;font-size:14px;margin:0 0 3px}
+.gbx label{display:block;font-size:12px;margin:0 0 3px}
 .gbx input,.gbx textarea{width:100%;max-width:420px;font-size:16px;padding:3px 5px;border:1px solid #767676;border-radius:2px;background:#fff;color:#000;font-family:inherit}
 .gbx textarea{min-height:110px;resize:vertical;display:block}
 .gbx input:focus,.gbx textarea:focus{outline:1px solid var(--hov);border-color:var(--hov)}
 .gbx button{height:28px;font-size:13px;padding:0 10px;border:1px solid #767676;border-radius:3px;background:#efefef;color:#000;cursor:pointer;font-family:inherit}
 .gbx button:hover{background:#e5e5e5}
-#guestbooks___error-message,#guestbooks___success-message,#guestbooks___pow-status{margin-top:8px;font-size:14px}
+#guestbooks___error-message,#guestbooks___success-message,#guestbooks___pow-status{margin-top:8px;font-size:12px}
 #guestbooks___error-message{color:var(--hov)}
-#guestbooks___guestbook-made-with{margin:10px 0 0;font-size:13px}
-#guestbooks___guestbook-messages-header{font-size:16px;font-weight:700;margin:40px 0 8px;padding-top:14px;border-top:1px solid currentColor}
+#guestbooks___guestbook-made-with{margin:10px 0 0;font-size:11px}
+#guestbooks___guestbook-messages-header{font-size:14px;font-weight:700;margin:40px 0 8px;padding-top:14px;border-top:1px solid currentColor}
 .guestbook-message{padding:10px 0;border-bottom:1px solid currentColor}
 .guestbook-message p{margin:0}
-.guestbook-message small{font-size:13px;margin-left:8px}
+.guestbook-message small{font-size:11px;margin-left:8px}
 .guestbook-message blockquote{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .guestbook-message-reply{margin-left:1.6em;border-bottom-style:dashed}
 #guestbooks___load-more{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;margin:14px 0}
 #guestbooks___load-more:hover{color:var(--hov)}
-#guestbooks___message-load-status{font-size:14px;margin:10px 0 60px}
+#guestbooks___message-load-status{font-size:12px;margin:10px 0 60px}
 .askbox p{margin:0 0 8px}
 .askbox textarea{width:100%;max-width:420px;min-height:110px;font-size:16px;padding:4px;border:1px solid #767676;border-radius:2px;display:block}
 .askbox .act{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
