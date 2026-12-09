@@ -77,6 +77,12 @@ button,input,textarea{font:inherit}
 .pager span{color:var(--ink)}
 .empty{margin:0 0 40px}
 .foot{padding:40px 0 60px}
+.bgm{margin:0 0 14px;display:flex;gap:14px;align-items:baseline}
+.bgm button{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;min-height:28px;display:inline-flex;align-items:center}
+.bgm button:hover,.bgm button:focus-visible{color:var(--hov)}
+.bgm button[aria-pressed=true]{color:var(--hov)}
+.scw{position:absolute;left:-9999px;width:1px;height:1px;border:0;opacity:0}
+.scw.show{position:static;display:block;width:100%;max-width:420px;height:20px;opacity:1;margin:0 0 14px}
 </style>
   <main>
     <section id="home" aria-label="posts">
@@ -182,7 +188,11 @@ button,input,textarea{font:inherit}
     </section>
   </main>
 
-  <footer class="foot"><a href="https://www.instagram.com/0o5.34/">0o5.34</a></footer>
+  <footer class="foot">
+    <div class="bgm"><button id="bgm" type="button" aria-pressed="false">♪ play</button> <a href="https://soundcloud.com/167x/o62724">soundcloud ↗</a></div>
+    <iframe id="scw" class="scw" title="background music player" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/167x/o62724&amp;auto_play=false&amp;visual=false&amp;show_comments=false&amp;show_user=false&amp;show_artwork=false&amp;color=%230A05CC"></iframe>
+    <a href="https://www.instagram.com/0o5.34/">0o5.34</a>
+  </footer>
 </div>
 
 <style>
@@ -387,6 +397,35 @@ document.getElementById("sf").addEventListener("submit",e=>{e.preventDefault();s
 
 renderPosts();renderWorks();renderList();renderArchive();show();
 {let v="grid";try{v=localStorage.getItem("pf-view")||"grid"}catch(e){}setView(v==="list"?"list":"grid");}
+}
+</script>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+/* background music: one button at the foot drives a hidden SoundCloud player; loops; if the browser blocks it (some phones), the small player is shown to tap directly */
+{
+const b=document.getElementById("bgm"),fr=document.getElementById("scw");
+let w=null,playing=false,ready=false,wait=null;
+const upd=()=>{b.textContent=playing?"♪ pause":"♪ play";b.setAttribute("aria-pressed",playing)};
+const setup=()=>{
+  if(w)return true;
+  if(!window.SC||!SC.Widget)return false;
+  w=SC.Widget(fr);
+  w.bind(SC.Widget.Events.READY,()=>{ready=true});
+  w.bind(SC.Widget.Events.PLAY,()=>{playing=true;clearTimeout(wait);upd()});
+  w.bind(SC.Widget.Events.PAUSE,()=>{playing=false;upd()});
+  w.bind(SC.Widget.Events.FINISH,()=>{w.seekTo(0);w.play()});
+  return true;
+};
+try{setup()}catch(e){}
+b.addEventListener("click",()=>{
+  try{
+    if(!setup()){b.textContent="♪ unavailable";return}
+    if(playing){w.pause();return}
+    w.play();
+    clearTimeout(wait);
+    wait=setTimeout(()=>{if(!playing){fr.classList.add("show");b.textContent="♪ tap ▶ below"}},2500);
+  }catch(e){fr.classList.add("show")}
+});
 }
 </script>
 </body>
