@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0o5.34</title>
+<meta name="claude:search" content="A personal photo blog built like a raw custom Tumblr theme: a flush-left 600px column on plain white, an underlined sticky title, archive and ask links, a search box and a scrolling unicode marquee. Photo posts stack over each other as you scroll, each stamped with an eight-digit date. Minimal, diary-like personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: raw, unbothered, a theme someone hand-edited at 3am
+   IDEA: a custom Tumblr theme — browser-default controls, underlined links, posts that pile up as you scroll
+   PICTURE: the photos at full column width, sliding over each other
+   COLOUR and TYPE: white page, pure blue #0A05CC type and links, magenta #FF00FF on hover; Noto Serif Display
+   LAYOUT: flush-left 600px column, no margins, sticky title, marquee, list of posts, text pager */
+:root{color-scheme:light;--bg:#fff;--ink:#0A05CC;--link:#0A05CC;--hov:#FF00FF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Noto Serif Display",Georgia,"Times New Roman",serif;overflow-x:clip}
+a,a:visited{color:var(--link)}a:hover{color:var(--hov)}
+button,input,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:600px}
+.head{padding-top:48px}
+.head h1{font-size:34px;font-weight:700;line-height:1.05;margin:0;position:sticky;top:0;z-index:9999;width:max-content}
+.head h1 a{display:inline-block;padding:4px 0}
+.sub{margin:14px 0 18px}
+.nav{list-style:none;padding:0;margin:0 0 18px;line-height:1.25}
+.nav a[aria-current]{color:var(--ink)}
+.srch{display:flex;gap:4px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.srch input{width:150px;height:24px;font-size:16px;padding:0 4px;border:1px solid #767676;border-radius:2px;background:#fff;color:#000}
+.srch button{height:24px;font-size:13px;padding:0 6px;border:1px solid #767676;border-radius:3px;background:#efefef;color:#000;cursor:pointer}
+.srch button:hover{background:#e5e5e5}
+.mq{overflow:hidden;white-space:nowrap;margin:0 0 20px;font-size:15px}
+.mq span{display:inline-block;padding-left:100%;animation:mq 38s linear infinite}
+.mq:hover span{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+</style>
+<div class="wrap">
+  <header class="head">
+    <h1><a href="#" id="home-link">0o5.34</a></h1>
+    <p class="sub">MmMmMmMmMmMmMmM</p>
+    <ul class="nav">
+      <li><a href="#archive" data-v="archive">archive</a></li>
+      <li><a href="#portfolio" data-v="portfolio">portfolio</a></li>
+      <li><a href="#ask" data-v="ask">ask</a></li>
+    </ul>
+    <form class="srch" id="sf" role="search">
+      <input id="sq" type="search" aria-label="search by date or word">
+      <button type="submit">search</button>
+    </form>
+    <div class="mq" aria-hidden="true"><span>░0░o░5░.░3░4░˜”*°•.˜”*°• MmMmMm •°*”˜.•°*”˜ M҉m҉M҉m҉M҉m҉【 ０ｏ５．３４】𝓜𝕞𝔐𝓶¸,ø¤º°`°º¤ø,¸ 𝕄𝕞𝕄𝕞 ¸,ø¤º°`°º¤ø,¸✿.｡.:* ☆:**:. ⓜⓜⓜⓜ .:**:.☆ ░0░o░5░.░3░4░˜”*°•.˜”*°• Mmmmmmmmm •°*”˜.•°*”˜ M҉m҉M҉m҉【 ０ｏ５．３４】𝓜𝕞𝔐𝓶 ☆:**:.</span></div>
+  </header>
+
+<style>
+.status{margin:0 0 16px}
+.status button{all:unset;cursor:pointer;text-decoration:underline;color:var(--link)}
+.status button:hover{color:var(--hov)}
+.posts{list-style:none;padding:0;margin:0}
+.post{position:sticky;top:44px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.row button{all:unset;cursor:pointer;display:block}
+.row button:focus-visible{outline:2px solid var(--hov);outline-offset:-2px}
+.row img{display:block;width:100%;height:auto}
+.row.two img{aspect-ratio:3/4;object-fit:cover;height:100%}
+.cap{margin:0}
+.date{display:inline-block;padding:2px 0 28px}
+.ttl{margin:6px 0 0}
+.stack .row{grid-auto-flow:row}
+.pager{margin:20px 0 0;padding-bottom:60px}
+.pager span{color:var(--ink)}
+.empty{margin:0 0 40px}
+.foot{padding:40px 0 60px}
+</style>
+  <main>
+    <section id="home" aria-label="posts">
+      <p class="status" id="status" hidden></p>
+      <ul class="posts" id="posts"></ul>
+      <div class="pager" id="pager"></div>
+    </section>
+
+<style>
+.pfhead{margin:0 0 20px}
+#archive h2,#ask h2{font-size:18px;font-weight:700;margin:0 0 16px}
+.mon{margin:24px 0 6px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.agrid a{display:block;aspect-ratio:1;overflow:hidden}
+.agrid img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .25s}
+.agrid a:hover img,.agrid a:focus-visible img{filter:none}
+@media (hover:none){.agrid a:active img{filter:none}}
+.askbox p{margin:0 0 8px}
+.askbox textarea{width:100%;max-width:420px;min-height:110px;font-size:16px;padding:4px;border:1px solid #767676;border-radius:2px;display:block}
+.askbox .act{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.askbox button{height:28px;font-size:13px;padding:0 8px;border:1px solid #767676;border-radius:3px;background:#efefef;cursor:pointer}
+.askbox .note{font-size:14px;color:var(--ink)}
+</style>
+    <section id="archive" hidden aria-label="archive">
+      <h2>archive</h2>
+      <div id="arch"></div>
+    </section>
+
+    <section id="portfolio" hidden aria-label="portfolio">
+      <p class="pfhead">graphic design — posters, motion, editorial. more on <a href="https://www.instagram.com/o0oo534/">@o0oo534</a></p>
+      <ul class="posts stack" id="pposts"></ul>
+      <div class="pager" id="ppager"></div>
+    </section>
+
+    <section id="ask" hidden aria-label="ask">
+      <h2>ask</h2>
+      <form class="askbox" id="askf">
+        <p><label for="q">anonymous asked:</label></p>
+        <textarea id="q"></textarea>
+        <div class="act">
+          <button type="submit">copy</button>
+          <a href="https://www.instagram.com/direct/new/">send via instagram dm</a>
+          <span id="msg" class="note" aria-live="polite"></span>
+        </div>
+        <p class="note" style="margin-top:12px">this page can't receive messages — copy your question and send it to me on instagram dm.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot"><a href="https://www.instagram.com/0o5.34/">0o5.34</a></footer>
+</div>
+
+<style>
+.lb{position:fixed;inset:0;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;z-index:10000;padding:48px 12px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-out}
+.lb button{all:unset;cursor:pointer;position:fixed;padding:10px 14px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--link);text-decoration:underline}
+.lb button:hover{color:var(--hov)}
+.lb .x{top:4px;right:4px}.lb .pv{left:0;bottom:4px}.lb .nx{right:0;bottom:4px}
+.lb .cap2{position:fixed;bottom:16px;left:0;right:0;text-align:center}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="view photo">
+  <img id="lbi" alt="">
+  <button class="x" id="lbx">close</button>
+  <button class="pv" id="lbp">prev</button>
+  <button class="nx" id="lbn">next</button>
+  <div class="cap2" id="lbc"></div>
+</div>
+
+<script>
+{
+/* tags are short words describing each photo, used only by search — edit freely */
+const POSTS=[
+  {d:"11212026",ig:"DgAdVCemhCq",im:[1,2,4],t:"magazine sid vicious nancy spungen record bar screen 잡지 레코드 바"},
+  {d:"11142026",ig:"DftS159ms6U",im:[5,6,7],t:"door coffee hello kitty 문 커피 헬로키티"},
+  {d:"11012026",ig:"DfLBU8jkzn0",im:[8,9,10,11],t:"night bus green poster wall coupe du monde 밤 버스 포스터"},
+  {d:"07232026",ig:"DbH3bW4GjFI",im:[12,13],t:"painting cross gallery leslie west grid 그림 전시 십자가"},
+  {d:"02042026",ig:"DUTnITIE-Cw",im:[14],t:"window beads street 창문 거리"},
+  {d:"02042026",ig:"DUTm6LBk_7u",im:[15],t:"charm wall frame 벽 액자"},
+  {d:"03262025",ig:"DHocTztyZkG",im:[16],t:"escalator station crowd 에스컬레이터 역"},
+  {d:"03192024",ig:"C4qXSrBSUAq",im:[17],t:"alley sky garage 골목 하늘"},
+  {d:"11202023",ig:"Cz2S2SJvKBj",im:[18],t:"rocks stones crystal 돌 광물"},
+  {d:"11202023",ig:"Cz1eAGoxtdv",im:[19],t:"jewelry window shop display 주얼리 쇼윈도"},
+  {d:"11202023",ig:"Cz1aLWMRwfq",im:[20],t:"computer screen will you be mine game 컴퓨터 화면"}
+];
+/* portfolio: works from @o0oo534, image ids "p<post>_<slide>" live in pf/ */
+const WORKS=[
+  {d:"260923",ig:"p/DdniLKHGUna",im:["p07_1","p07_2"],t:"last poster for yenilgob — 2026 eum festival"},
+  {d:"260825",ig:"p/Dca-wPVM0X1",im:["p03_1"],t:"poster design"},
+  {d:"260815",ig:"p/DcDtsGGGSnH",im:["p08_1","p08_2"],t:"poster redesign — reboot protocol, channel 1969"},
+  {d:"260616",ig:"p/Dahx1NeGYuG",im:["p01_1","p01_2"],t:"hyperconnection without bond — montage graphic"},
+  {d:"260521",ig:"p/DaC2YvaGfl2",im:["p02_1","p02_2","p02_3"],t:"unofficial fanmade tour poster for fleshwater — why are you here?"},
+  {d:"260511",ig:"p/DYLnIn3Ea_7",im:["p05_1"],t:"poster for yenilgob — 52nd spring"},
+  {d:"260424",ig:"reel/DXgvtCUD_1Q",im:["p04_1"],t:"logo design (motion on instagram)"},
+  {d:"260401",ig:"p/DWmuziAkmqc",im:["p06_1"],t:"poster for yenilgob — spring busking"},
+  {d:"260306",ig:"p/DVh-cjMjArH",im:["p09_1"],t:"2026 spring festival poster"},
+  {d:"260213",ig:"p/DVJIU9xEmfI",im:["p10_1"],t:"poster for yenilgob — winter show, endless loop"},
+  {d:"251208",ig:"p/DR9gSJQkspj",im:["p11_1","p11_2","p11_3","p11_4"],t:"2025 magazine stuff"}
+];
+const PER=6;
+const src=n=>String(n)[0]==="p"?"pf/"+String(n).slice(1)+".jpg":"img/"+String(n).padStart(2,"0")+".jpg";
+let ppage=0,PFLAT=WORKS.flatMap(p=>p.im.map(n=>({n:String(n),d:p.d})));
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let page=0,query="",list=POSTS;
+let FLAT=[];
+
+/* tumblr photoset rows: 1 | 1+2 | 2+2 */
+const layout=k=>k===1?[1]:k===2?[2]:k===3?[1,2]:k===4?[2,2]:[2,k-2];
+function setHTML(ims,stack){
+  let i=0;
+  return (stack?ims.map(()=>1):layout(ims.length)).map(c=>{
+    const cells=ims.slice(i,i+c);i+=c;
+    return `<div class="row${c>1?" two":""}">`+cells.map(n=>`<button data-n="${n}" aria-label="view photo"><img src="${src(n)}" alt="" loading="lazy"></button>`).join("")+`</div>`;
+  }).join("");
+}
+function renderPosts(){
+  const shown=list.slice(page*PER,page*PER+PER);
+  FLAT=list.flatMap(p=>p.im.map(n=>({n:String(n),d:p.d})));
+  document.getElementById("posts").innerHTML=shown.length?shown.map((p,i)=>`
+    <li class="post" style="z-index:${i+1}">
+      ${setHTML(p.im)}
+      <a class="date" href="https://www.instagram.com/p/${p.ig}/">${p.d}</a>
+    </li>`).join(""):`<li class="empty">nothing here ˜”*°•</li>`;
+  document.querySelectorAll(".post img").forEach(im=>im.addEventListener("load",fit));
+  fit();
+  const pages=Math.ceil(list.length/PER);
+  let h="";
+  if(pages>1){
+    if(page>0)h+=`<a href="#" data-p="${page-1}">previous</a> `;
+    for(let i=0;i<pages;i++)h+=i===page?`<span>${i+1}</span> `:`<a href="#" data-p="${i}">${i+1}</a> `;
+    if(page<pages-1)h+=`<a href="#" data-p="${page+1}">next</a>`;
+  }
+  document.getElementById("pager").innerHTML=h;
+  const st=document.getElementById("status");
+  st.hidden=!query;
+  if(query)st.innerHTML=`search: “${esc(query)}” — ${list.length} post${list.length===1?"":"s"} · <button id="clr">clear</button>`;
+}
+function renderWorks(){
+  const shown=WORKS.slice(ppage*PER,ppage*PER+PER);
+  document.getElementById("pposts").innerHTML=shown.map((p,i)=>`
+    <li class="post" style="z-index:${i+1}">
+      ${setHTML(p.im,true)}
+      <p class="ttl">${esc(p.t)}</p>
+      <a class="date" href="https://www.instagram.com/${p.ig}/">${p.d}</a>
+    </li>`).join("");
+  document.querySelectorAll("#pposts img").forEach(im=>im.addEventListener("load",fit));
+  fit();
+  const pages=Math.ceil(WORKS.length/PER);
+  let h="";
+  if(ppage>0)h+=`<a href="#" data-pp="${ppage-1}">previous</a> `;
+  for(let i=0;i<pages;i++)h+=i===ppage?`<span>${i+1}</span> `:`<a href="#" data-pp="${i}">${i+1}</a> `;
+  if(ppage<pages-1)h+=`<a href="#" data-pp="${ppage+1}">next</a>`;
+  document.getElementById("ppager").innerHTML=h;
+}
+/* each post sticks once its bottom is on screen, so the next one slides over it without hiding anything */
+function fit(){
+  const H=innerHeight;
+  document.querySelectorAll(".post").forEach(li=>{li.style.top=Math.min(44,H-li.offsetHeight)+"px"});
+}
+addEventListener("resize",fit);
+function search(q){
+  query=q.trim();page=0;
+  const k=query.toLowerCase().replace(/[.\/\-\s]/g,"");
+  list=!query?POSTS:POSTS.filter(p=>{
+    const iso=p.d.slice(4)+p.d.slice(0,4);
+    return p.d.includes(k)||iso.includes(k)||query.toLowerCase().split(/\s+/).every(w=>p.t.toLowerCase().includes(w));
+  });
+  if(location.hash&&location.hash!=="#")location.hash="";
+  renderPosts();show();scrollTo(0,0);
+}
+function renderArchive(){
+  const by={};
+  POSTS.forEach(p=>{const k=p.d.slice(0,2)+"/"+p.d.slice(4);(by[k]=by[k]||[]).push(...p.im)});
+  document.getElementById("arch").innerHTML=Object.keys(by).map(k=>`
+    <div class="mon">${k}</div>
+    <div class="agrid">${by[k].map(n=>`<a href="#" data-n="${n}" data-all="1" aria-label="view photo"><img src="${src(n)}" alt="" loading="lazy"></a>`).join("")}</div>`).join("");
+}
+
+/* views on the hash */
+const VIEWS=["home","archive","portfolio","ask"];
+function show(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  VIEWS.forEach(x=>document.getElementById(x).hidden=x!==v);
+  document.querySelectorAll(".nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===v));
+  fit();
+}
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+
+/* lightbox */
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
+let cur=0,seq=[];
+function openLb(n,all){seq=n[0]==="p"?PFLAT:all?POSTS.flatMap(p=>p.im.map(m=>({n:String(m),d:p.d}))):FLAT;cur=Math.max(0,seq.findIndex(f=>f.n===n));paint();lb.classList.add("on");document.getElementById("lbx").focus()}
+function paint(){const f=seq[cur];lbi.src=src(f.n);lbc.textContent=f.d}
+function step(s){cur=(cur+s+seq.length)%seq.length;paint()}
+function closeLb(){lb.classList.remove("on")}
+document.getElementById("lbx").onclick=closeLb;
+document.getElementById("lbp").onclick=()=>step(-1);
+document.getElementById("lbn").onclick=()=>step(1);
+lbi.onclick=closeLb;
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-n]");
+  if(t){e.preventDefault();openLb(t.dataset.n,!!t.dataset.all);return}
+  const p=e.target.closest("[data-p]");
+  if(p){e.preventDefault();page=+p.dataset.p;renderPosts();scrollTo(0,0);return}
+  const pp=e.target.closest("[data-pp]");
+  if(pp){e.preventDefault();ppage=+pp.dataset.pp;renderWorks();scrollTo(0,0);return}
+  if(e.target.id==="clr"){document.getElementById("sq").value="";search("")}
+});
+document.getElementById("home-link").addEventListener("click",e=>{e.preventDefault();document.getElementById("sq").value="";search("")});
+document.getElementById("sf").addEventListener("submit",e=>{e.preventDefault();search(document.getElementById("sq").value)});
+
+/* ask: keep a draft, copy on submit */
+const q=document.getElementById("q"),msg=document.getElementById("msg");
+try{q.value=localStorage.getItem("ask-draft")||""}catch(e){}
+q.addEventListener("input",()=>{try{localStorage.setItem("ask-draft",q.value)}catch(e){}});
+document.getElementById("askf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!q.value.trim()){msg.textContent="write something first.";return}
+  try{await navigator.clipboard.writeText(q.value);msg.textContent="copied >.< now paste it in my dm"}
+  catch(err){q.select();msg.textContent="couldn't copy — please copy the selected text."}
+});
+
+renderPosts();renderWorks();renderArchive();show();
+}
+</script>
+</body>
+</html>
