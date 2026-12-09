@@ -116,7 +116,7 @@ button,input,textarea{font:inherit}
 .agrid a{display:block;aspect-ratio:1;overflow:hidden}
 .agrid img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .25s}
 .agrid a:hover img,.agrid a:focus-visible img{filter:none}
-@media (hover:none){.agrid a:active img{filter:none}}
+.agrid a.on img{filter:none}
 .gbnote{margin:0 0 12px}
 .gbx .guestbooks___input-container{margin:0 0 10px}
 .gbx label{display:block;font-size:14px;margin:0 0 3px}
@@ -368,6 +368,12 @@ document.addEventListener("click",e=>{
   const w=e.target.closest("[data-w]");
   if(w){e.preventDefault();openWork(+w.dataset.w);return}
   const t=e.target.closest("[data-n]");
+  /* phones: in archive, the first tap colours the photo, a second tap opens it */
+  if(t&&t.dataset.all&&noHover.matches&&!t.classList.contains("on")){
+    e.preventDefault();
+    document.querySelectorAll(".agrid a.on").forEach(a=>a.classList.remove("on"));
+    t.classList.add("on");return;
+  }
   if(t){e.preventDefault();openLb(t.dataset.n,!!t.dataset.all);return}
   const p=e.target.closest("[data-p]");
   if(p){e.preventDefault();page=+p.dataset.p;renderPosts();scrollTo(0,0);return}
