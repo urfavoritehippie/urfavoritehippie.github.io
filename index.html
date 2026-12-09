@@ -16,6 +16,7 @@
    LAYOUT: flush-left 600px column, no margins, sticky title, marquee, list of posts, text pager */
 :root{color-scheme:light;--bg:#fff;--ink:#0A05CC;--link:#0A05CC;--hov:#FF00FF}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Noto Serif Display",Georgia,"Times New Roman",serif;overflow-x:clip}
 a,a:visited{color:var(--link)}a:hover{color:var(--hov)}
 button,input,textarea{font:inherit}
@@ -86,6 +87,30 @@ button,input,textarea{font:inherit}
 
 <style>
 .pfhead{margin:0 0 20px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px;padding-bottom:60px}
+@media(max-width:480px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.work{all:unset;cursor:pointer;display:block}
+.work .cv{position:relative;aspect-ratio:1;overflow:hidden;background:#000}
+.work img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.work:hover img,.work:focus-visible img{transform:scale(1.04)}
+.work .n{position:absolute;right:6px;top:4px;color:#fff;font-size:13px;text-shadow:0 0 4px #000}
+.work .wd{display:block;margin-top:6px;font-size:14px}
+.work .wt{display:block;line-height:1.25;font-size:14px}
+.work:hover .wt,.work:hover .wd,.work:focus-visible .wt{color:var(--hov)}
+.work:focus-visible{outline:2px solid var(--hov);outline-offset:3px}
+.pview{margin:0 0 16px;padding-top:14px}
+.pview button{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;position:relative}
+.pview button[aria-pressed=true]::before{content:"𖤓";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:13px;line-height:1;pointer-events:none}
+.pview button:hover{color:var(--hov)}
+.pview button[aria-pressed=true]{text-decoration:none;color:var(--ink)}
+.plist{list-style:none;padding:0;margin:0 0 60px}
+.plist button{all:unset;cursor:pointer;display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;width:100%;padding:7px 0;border-bottom:1px solid currentColor;color:var(--ink)}
+.plist li:first-child button{border-top:1px solid currentColor}
+.plist button:hover,.plist button:focus-visible{color:var(--hov)}
+.plist .th{display:none}
+.plist .c{font-size:14px}
+.peek{position:fixed;width:260px;aspect-ratio:1;object-fit:cover;pointer-events:none;z-index:50;display:none;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+@media (hover:none){.plist button{grid-template-columns:56px 4.2em minmax(0,1fr)}.plist .th{display:block;width:56px;height:56px;object-fit:cover}.plist .c{display:none}}
 #archive h2,#ask h2{font-size:18px;font-weight:700;margin:0 0 16px}
 .mon{margin:24px 0 6px}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
@@ -106,8 +131,9 @@ button,input,textarea{font:inherit}
 
     <section id="portfolio" hidden aria-label="portfolio">
       <p class="pfhead">graphic design — posters, motion, editorial. more on <a href="https://www.instagram.com/o0oo534/">@o0oo534</a></p>
-      <ul class="posts stack" id="pposts"></ul>
-      <div class="pager" id="ppager"></div>
+      <p class="pview">view: <button data-view="grid">grid</button> / <button data-view="list">list</button></p>
+      <div class="pgrid" id="pposts"></div>
+      <ul class="plist" id="plist" hidden></ul>
     </section>
 
     <section id="ask" hidden aria-label="ask">
@@ -135,7 +161,7 @@ button,input,textarea{font:inherit}
 .lb button{all:unset;cursor:pointer;position:fixed;padding:10px 14px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--link);text-decoration:underline}
 .lb button:hover{color:var(--hov)}
 .lb .x{top:4px;right:4px}.lb .pv{left:0;bottom:4px}.lb .nx{right:0;bottom:4px}
-.lb .cap2{position:fixed;bottom:16px;left:0;right:0;text-align:center}
+.lb .cap2{position:fixed;bottom:16px;left:70px;right:70px;text-align:center;line-height:1.3}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="view photo">
   <img id="lbi" alt="">
@@ -213,22 +239,46 @@ function renderPosts(){
   st.hidden=!query;
   if(query)st.innerHTML=`search: “${esc(query)}” — ${list.length} post${list.length===1?"":"s"} · <button id="clr">clear</button>`;
 }
+/* portfolio: one cover per work in a grid; click opens all of that work's images */
 function renderWorks(){
-  const shown=WORKS.slice(ppage*PER,ppage*PER+PER);
-  document.getElementById("pposts").innerHTML=shown.map((p,i)=>`
-    <li class="post" style="z-index:${i+1}">
-      ${setHTML(p.im,true)}
-      <p class="ttl">${esc(p.t)}</p>
-      <a class="date" href="https://www.instagram.com/${p.ig}/">${p.d}</a>
-    </li>`).join("");
-  document.querySelectorAll("#pposts img").forEach(im=>im.addEventListener("load",fit));
-  fit();
-  const pages=Math.ceil(WORKS.length/PER);
-  let h="";
-  if(ppage>0)h+=`<a href="#" data-pp="${ppage-1}">previous</a> `;
-  for(let i=0;i<pages;i++)h+=i===ppage?`<span>${i+1}</span> `:`<a href="#" data-pp="${i}">${i+1}</a> `;
-  if(ppage<pages-1)h+=`<a href="#" data-pp="${ppage+1}">next</a>`;
-  document.getElementById("ppager").innerHTML=h;
+  document.getElementById("pposts").innerHTML=WORKS.map((p,i)=>`
+    <button class="work" data-w="${i}" aria-label="${esc(p.t)}, ${p.im.length} image${p.im.length>1?"s":""}">
+      <span class="cv"><img src="${src(p.im[0])}" alt="" loading="lazy">${p.im.length>1?`<span class="n">+${p.im.length-1}</span>`:""}</span>
+      <span class="wd">${p.d}</span>
+      <span class="wt">${esc(p.t)}</span>
+    </button>`).join("");
+}
+function renderList(){
+  document.getElementById("plist").innerHTML=WORKS.map((p,i)=>`
+    <li><button data-w="${i}" data-cover="${src(p.im[0])}">
+      <img class="th" src="${src(p.im[0])}" alt="" loading="lazy">
+      <span>${p.d}</span><span>${esc(p.t)}</span>
+      <span class="c">${p.im.length>1?"("+p.im.length+")":""}</span>
+    </button></li>`).join("");
+}
+/* hover preview that follows the cursor in list view */
+const peek=document.createElement("img");peek.className="peek";peek.alt="";document.body.appendChild(peek);
+const plist=document.getElementById("plist");
+plist.addEventListener("mousemove",e=>{
+  const b=e.target.closest("[data-cover]");
+  if(!b){peek.style.display="none";return}
+  if(peek.dataset.s!==b.dataset.cover){peek.src=b.dataset.cover;peek.dataset.s=b.dataset.cover}
+  const x=Math.min(e.clientX+24,innerWidth-270),y=Math.min(Math.max(e.clientY-130,8),innerHeight-270);
+  peek.style.left=x+"px";peek.style.top=y+"px";peek.style.display="block";
+});
+plist.addEventListener("mouseleave",()=>{peek.style.display="none"});
+function setView(v){
+  document.getElementById("pposts").hidden=v!=="grid";
+  plist.hidden=v!=="list";
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
+  peek.style.display="none";
+  try{localStorage.setItem("pf-view",v)}catch(e){}
+}
+function openWork(i){
+  peek.style.display="none";
+  const w=WORKS[i];
+  seq=w.im.map((n,k)=>({n:String(n),d:w.d,cap:w.d+" — "+w.t+(w.im.length>1?"  ("+(k+1)+"/"+w.im.length+")":"")}));
+  cur=0;paint();lb.classList.add("on");document.getElementById("lbx").focus();
 }
 /* each post sticks once its bottom is on screen, so the next one slides over it without hiding anything */
 function fit(){
@@ -268,7 +318,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});
 const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 let cur=0,seq=[];
 function openLb(n,all){seq=n[0]==="p"?PFLAT:all?POSTS.flatMap(p=>p.im.map(m=>({n:String(m),d:p.d}))):FLAT;cur=Math.max(0,seq.findIndex(f=>f.n===n));paint();lb.classList.add("on");document.getElementById("lbx").focus()}
-function paint(){const f=seq[cur];lbi.src=src(f.n);lbc.textContent=f.d}
+function paint(){const f=seq[cur];lbi.src=src(f.n);lbc.textContent=f.cap||f.d}
 function step(s){cur=(cur+s+seq.length)%seq.length;paint()}
 function closeLb(){lb.classList.remove("on")}
 document.getElementById("lbx").onclick=closeLb;
@@ -279,6 +329,10 @@ lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
 addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 
 document.addEventListener("click",e=>{
+  const vb=e.target.closest("[data-view]");
+  if(vb){setView(vb.dataset.view);return}
+  const w=e.target.closest("[data-w]");
+  if(w){e.preventDefault();openWork(+w.dataset.w);return}
   const t=e.target.closest("[data-n]");
   if(t){e.preventDefault();openLb(t.dataset.n,!!t.dataset.all);return}
   const p=e.target.closest("[data-p]");
@@ -301,7 +355,8 @@ document.getElementById("askf").addEventListener("submit",async e=>{
   catch(err){q.select();msg.textContent="couldn't copy — please copy the selected text."}
 });
 
-renderPosts();renderWorks();renderArchive();show();
+renderPosts();renderWorks();renderList();renderArchive();show();
+{let v="grid";try{v=localStorage.getItem("pf-view")||"grid"}catch(e){}setView(v==="list"?"list":"grid");}
 }
 </script>
 </body>
